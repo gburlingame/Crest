@@ -10,9 +10,6 @@ struct BrowserNewTabBar: View {
     let model: BrowserRootModel
     var contentInsets = EdgeInsets()
 
-    @State private var text = ""
-    @FocusState private var isFocused: Bool
-
     var body: some View {
         GeometryReader { proxy in
             let availableHeight = proxy.size.height - contentInsets.top - contentInsets.bottom
@@ -29,7 +26,6 @@ struct BrowserNewTabBar: View {
                     .padding(contentInsets)
             }
         }
-        .onAppear { isFocused = true }
     }
 
     // MARK: - Field
@@ -40,13 +36,8 @@ struct BrowserNewTabBar: View {
                 .font(.system(.title2, weight: .medium))
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
-            TextField("Search or Enter URL…", text: $text)
-                .textFieldStyle(.plain)
-                .font(.title2)
-                .focused($isFocused)
-                .onSubmit { model.openNewTabBarText(text) }
-                .onExitCommand(perform: model.chrome.dismissCommandPalette)
-                .accessibilityIdentifier("new-tab-field")
+            BrowserNewTabField(submit: model.openNewTabBarText, cancel: model.chrome.dismissCommandPalette)
+                .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, BrowserCommandPaletteMetrics.searchFieldHorizontalPadding)
         .frame(minHeight: BrowserCommandPaletteMetrics.searchFieldMinimumHeight)

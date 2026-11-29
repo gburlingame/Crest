@@ -225,6 +225,11 @@ with the Space's default engine. Escape or a click beside the field closes it
 without opening a tab. Editing an address with ⌘L, the Start Page's own field
 and a Quick Window's palette keep the full command palette.
 
+The field is a native Mac text field that makes itself the window's keyboard
+target as soon as it is on screen, as the palette's field does, so the first
+keys typed after ⌘T land in it. A SwiftUI field that asks for focus as it
+appears can believe it has focus while the page still gets the keys.
+
 What counts as an address is stricter than in the rest of Crest. Text with a
 scheme opens as typed; a full IP address, `localhost` or a local name such as
 `nas.local` opens over http; and a name with a dot opens over https only when
@@ -246,6 +251,7 @@ breaks it fails the update script's core tests.
   `CrestCore/src/CrestCore/Domain/Navigation/DomainEnding.cs`,
   `CrestCore/tests/CrestCore.Tests/Palette/NewTabAddressTests.cs`,
   `CrestMac/Features/Browser/BrowserRootView/Components/CommandPalette/BrowserNewTabBar.swift`,
+  `CrestMac/Features/Browser/BrowserRootView/Components/CommandPalette/BrowserNewTabField.swift`,
   `CrestMac/Features/Browser/BrowserRootView/Models/BrowserRootModel+NewTabBar.swift`
 
 ### A waterfall app icon
