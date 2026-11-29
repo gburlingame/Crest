@@ -68,9 +68,14 @@ extension BrowserPageOwner {
         guard browser.isOpen(as: putAway.windowID), putAway.workspaceID == browser.window.workspaceID,
             let space = browser.spaceModel(putAway.spaceID)
         else { return }
-        _ = host.closeDurablePage(
+        let held = containsResidentPage(for: putAway.tabID)
+        let accepted = host.closeDurablePage(
             BrowserTabRuntimeAssignment(tabID: putAway.tabID, spaceID: space.id, profileID: space.profileID),
             discardState: !putAway.keepsState)
+        // Thundermist: what each put-away left, for a closed folder's rows.
+        DiagnosticLog.pages.notice(
+            "Window \(putAway.windowID) puts away tab \(putAway.tabID): had a page \(held), "
+                + "accepted \(accepted), has a page \(containsResidentPage(for: putAway.tabID))")
     }
 
     /// Hosts each page an engine opened by itself that the core adopted for a

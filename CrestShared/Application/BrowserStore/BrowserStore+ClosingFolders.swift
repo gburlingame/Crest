@@ -73,11 +73,14 @@ extension BrowserStore {
         return performPageDismissal(of: pages) { [weak self] in
             guard let self, self.spaceModel(matching: assignment)?.folders.contains(folderID) == true
             else { return false }
-            return self.family.perform(
-                CloseFolder(
-                    workspaceID: self.family.workspaceID, windowID: self.windowID, spaceID: assignment.spaceID,
-                    folderID: folderID, loadedTabIDs: loadedTabIDs),
-                from: self) != nil
+            let closed =
+                self.family.perform(
+                    CloseFolder(
+                        workspaceID: self.family.workspaceID, windowID: self.windowID, spaceID: assignment.spaceID,
+                        folderID: folderID, loadedTabIDs: loadedTabIDs),
+                    from: self) != nil
+            DiagnosticLog.pages.notice("The core \(closed ? "closed" : "refused to close") folder \(folderID)")
+            return closed
         }
     }
 }

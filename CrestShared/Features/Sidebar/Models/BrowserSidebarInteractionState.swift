@@ -94,6 +94,14 @@ final class BrowserSidebarInteractionState: BrowserStoreInteractionObserving {
         next.residencyDidChange(
             isExpanded: isExpanded, selectedTabID: selectedTabID, residentFolderTabIDs: residentFolderTabIDs,
             loadedFolderTabIDs: loadedFolderTabIDs)
+        // Thundermist: the rows a closed folder keeps, whenever they change.
+        if !isExpanded, visibility.wasExpanded != false || next.keptTabIDs != visibility.state.keptTabIDs {
+            let kept = next.keptTabIDs.sorted { $0.uuidString < $1.uuidString }
+            DiagnosticLog.pages.notice(
+                "Closed folder \(assignment.folderID) keeps \(BrowserSidebarListContext.named(kept)); "
+                    + "loaded \(BrowserSidebarListContext.named(loadedFolderTabIDs)), "
+                    + "shown \(selectedTabID?.uuidString ?? "none")")
+        }
         visibility.wasExpanded = isExpanded
         if next != visibility.state { visibility.state = next }
     }

@@ -5801,6 +5801,10 @@
     "thundermist-chromium-settings-menu": {
       "category": "new",
       "message": "Thundermist > Chromium Settings… opens Chromium's own settings for the Space you're in, where Continue where you left off keeps that Space signed in after Thundermist quits."
+    },
+    "thundermist-folder-closing-diagnostics": {
+      "category": "internal",
+      "message": "Closing a folder on Mac records in the system log, by tab identity alone, what it put away and which tabs the closed folder keeps on screen."
     }
   }
 }

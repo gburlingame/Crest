@@ -366,6 +366,14 @@ a saved folder's tabs, using the same several-tab window fallback, page
 put-aways and saved-icon restores, and asks each tab's section which close
 setting applies, as upstream's `ClosePolicy(basis, placement)` answers it.
 
+Closing a folder writes what it did to the Pages section of the system log,
+naming tabs by identity alone: the tabs the folder holds, shows and puts away,
+whether the core closed it, what each put-away left loaded, and the tabs a
+closed folder keeps on screen whenever they change. They explain a closed
+folder that keeps a tab on screen. Read them with
+`/usr/bin/log show --last 1d --predicate 'subsystem == "com.pauldavis.crest" AND category == "Pages"' | grep -i folder`
+or search `com.pauldavis.crest` in Console.
+
 - Upstream files edited:
   `CrestShared/Features/Sidebar/Models/BrowserFolderKind.swift`
   (`closesLoadedTabsWhenClosed`, true for a folder on Mac),
@@ -375,7 +383,10 @@ setting applies, as upstream's `ClosePolicy(basis, placement)` answers it.
   `CrestMac/Features/Sidebar/BrowserSidebar/Components/SpaceSidebarContent/SpaceSidebarBrowsingContent.swift`
   (Return, and Collapse All Folders in the Space's and sidebar's menus),
   `CrestMac/Features/Commands/Models/BrowserCommandActions.swift` (Collapse
-  All Folders in the View menu and command palette), and the generated
+  All Folders in the View menu and command palette),
+  `CrestShared/Infrastructure/Pages/BrowserPageOwner.swift` and
+  `CrestShared/Features/Sidebar/Models/BrowserSidebarInteractionState.swift`
+  (the log lines), and the generated
   contract files, which the update script regenerates
 - Files added: `CrestCore/src/CrestCore/Application/Session/Intents/Organization/CloseFolder.cs`,
   `CrestCore/src/CrestCore/Application/Session/Intents/Organization/CloseAllFolders.cs`,
