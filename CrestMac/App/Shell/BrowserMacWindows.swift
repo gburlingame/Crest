@@ -40,6 +40,8 @@ final class BrowserMacWindows {
         /// The app the window opened over, whose link it shows, which has
         /// the focus again once the person closes it.
         var source: BrowserQuickWindowSourceApp?
+        /// Thundermist: keeps the page drawing while a larger window covers it.
+        var coverExemption: BrowserQuickWindowCoverExemption?
     }
 
     /// The request a Quick Window shows now, which its content can revise.
@@ -463,6 +465,9 @@ final class BrowserMacWindows {
                 .modifier(QuickWindowTitle(model: model, request: current, window: window))
             },
             closed: { [weak self] controller in self?.quickWindowClosed(controller) })
+        if let window = controller(.quick, id: request.id)?.window {
+            quickWindows[request.id]?.coverExemption = BrowserQuickWindowCoverExemption(window: window)
+        }
         if let source, let window = controller(.quick, id: request.id)?.window {
             source.keepBehind(shellWindows(apartFrom: window))
         }

@@ -472,6 +472,33 @@ default engine must support for an action to show.
   `CrestMac/App/Shell/BrowserMacShell+EngineSettings.swift`,
   `CrestCore/tests/CrestCore.Tests/Domain/ThundermistAddressTests.cs`
 
+### Quick Windows keep drawing behind other windows
+
+Chromium stops drawing a page whose window it finds covered: when macOS says
+so, and also when one of the app's own windows in front contains the whole
+window. A Quick Window usually sits inside the browser window it opened over,
+so once that window came forward the Quick Window's page went blank, and
+Mission Control showed an empty window. A Quick Window on screen now always
+keeps drawing its page; a minimized one, or one hidden with the app, is still
+left to Chromium. Browser windows keep Chromium's behavior.
+
+Chromium's switch for this, the `MacOcclusionForceShutoff` feature, can only
+be turned on from the engine's command line or its compiled feature list,
+neither of which Thundermist can change without a new engine. Instead,
+`BrowserQuickWindowCoverExemption` watches each Quick Window for the mark
+Chromium's occlusion checker sets, the window's `occluded` value announced
+with the `WebContentsOcclusionCheckerMac` key, and clears it. Both names are
+Chromium's own and can change with an engine update. If Quick Windows go
+blank in Mission Control again after one, check
+`content/app_shim_remote_cocoa/web_contents_occlusion_checker_mac.mm`.
+Drop this entry and the change if upstream turns the switch on in its
+engine.
+
+- Upstream files edited: `CrestMac/App/Shell/BrowserMacWindows.swift`,
+  `Crest.xcodeproj/project.pbxproj` (regenerated)
+- Files added:
+  `CrestMac/Features/QuickWindow/Components/BrowserQuickWindowCoverExemption.swift`
+
 ## No longer different
 
 - **Readable password prompts.** The fork made password prompts opaque and

@@ -5809,6 +5809,10 @@
     "thundermist-new-tab-field-focus": {
       "category": "fixed",
       "message": "The New Tab field that ⌘T opens is ready for typing at once, so the first letters you type are no longer lost."
+    },
+    "thundermist-quick-window-keeps-drawing": {
+      "category": "fixed",
+      "message": "A Quick Window behind a larger Thundermist window keeps showing its page, so Mission Control no longer shows it as an empty window."
     }
   }
 }
